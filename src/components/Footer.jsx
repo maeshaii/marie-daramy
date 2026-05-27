@@ -94,7 +94,7 @@ const Footer = () => {
                 <FaEnvelope className="text-[#D89B1D]" />
 
                 <span className="text-[#F7F3EA] text-sm break-all">
-                  mariedaramy@example.com
+                  m1r32dara@gmail.com 
                 </span>
               </div>
 
