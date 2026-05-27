@@ -1,36 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Playfair Display", serif;
+  --font-display: "Bebas Neue", sans-serif;
   --font-sans: "Inter", sans-serif;
-  
-  /* Yellow & Purple Theme for Ruby Ponder */
-  --color-primary: #022658;
-  --color-primary-dark: #4A1D73;
-  --color-primary-light: #8B3FD4;
-  --color-secondary: #EAB308;
-  --color-secondary-dark: #CA8A04;
-  --color-secondary-light: #FDE047;
-  --color-accent-purple: #8B5CF6;
-  --color-accent-yellow: #FBBF24;
-  --color-dark: #2D1B4E;
-  --color-light: #FFFFFF;
-  --color-warm: #FEFCE8;
-  --color-purple-bg: #8193AC;
+
+  /* Bleeding Palm Tree Inspired Theme */
+  --color-primary: #8B1E1E;         /* blood red */
+  --color-primary-dark: #5C1111;
+  --color-primary-light: #B83333;
+
+  --color-secondary: #D89B1D;       /* golden title color */
+  --color-secondary-dark: #A66F09;
+  --color-secondary-light: #F3C14B;
+
+  --color-accent-green: #355E3B;    /* tropical greens */
+  --color-accent-leaf: #5E8C4A;
+
+  --color-dark: #1B140F;            /* earthy dark */
+  --color-light: #F7F3EA;
+  --color-warm: #E9DFC8;
+
+  --color-bg: #F4E7D3;              /* soft warm sand */
+  --color-card: #FFF8ED;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply bg-white text-dark;
+    @apply text-dark;
     font-family: 'Inter', sans-serif;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(27, 20, 15, 0.45),
+        rgba(27, 20, 15, 0.75)
+      ),
+      url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop")
+      center/cover fixed;
+
+    min-height: 100vh;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  ::selection {
+    background: #D89B1D;
+    color: #1B140F;
   }
 }
 
@@ -38,30 +69,96 @@
   .container-custom {
     @apply max-w-7xl mx-auto px-6 md:px-10 lg:px-12;
   }
-  
+
+  .glass-card {
+    background: rgba(255, 248, 237, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(216, 155, 29, 0.2);
+    @apply rounded-3xl shadow-2xl;
+  }
+
   .btn-primary {
-    @apply bg-primary text-white px-8 py-3 rounded-full font-semibold 
-           transition-all duration-300 hover:bg-primary-dark hover:shadow-lg 
-           transform hover:-translate-y-0.5;
+    @apply text-white px-8 py-3 rounded-full font-semibold
+           transition-all duration-300 shadow-lg;
+
+    background: linear-gradient(
+      135deg,
+      #8B1E1E,
+      #B83333
+    );
   }
-  
+
+  .btn-primary:hover {
+    @apply -translate-y-1;
+    background: linear-gradient(
+      135deg,
+      #5C1111,
+      #8B1E1E
+    );
+  }
+
   .btn-secondary {
-    @apply bg-secondary text-primary-dark px-8 py-3 rounded-full font-semibold 
-           transition-all duration-300 hover:bg-secondary-dark hover:shadow-lg 
-           transform hover:-translate-y-0.5;
+    @apply px-8 py-3 rounded-full font-semibold
+           transition-all duration-300 shadow-lg;
+
+    background: linear-gradient(
+      135deg,
+      #D89B1D,
+      #F3C14B
+    );
+
+    color: #1B140F;
   }
-  
+
+  .btn-secondary:hover {
+    @apply -translate-y-1;
+    background: linear-gradient(
+      135deg,
+      #A66F09,
+      #D89B1D
+    );
+  }
+
   .btn-outline {
-    @apply border-2 border-primary text-primary px-8 py-3 rounded-full 
-           font-semibold transition-all duration-300 hover:bg-primary 
-           hover:text-white hover:shadow-lg;
+    @apply border-2 px-8 py-3 rounded-full font-semibold
+           transition-all duration-300;
+
+    border-color: #D89B1D;
+    color: #D89B1D;
+    background: rgba(255,255,255,0.05);
   }
-  
+
+  .btn-outline:hover {
+    background: #D89B1D;
+    color: #1B140F;
+    @apply shadow-lg;
+  }
+
   .section-title {
-    @apply text-3xl md:text-4xl font-bold text-primary mb-4 text-center;
+    @apply text-4xl md:text-5xl font-bold mb-4 text-center;
+
+    color: #F3C14B;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
   }
-  
+
   .section-subtitle {
-    @apply text-lg text-dark/60 text-center max-w-3xl mx-auto mb-12;
+    @apply text-lg text-center max-w-3xl mx-auto mb-12;
+
+    color: rgba(255, 248, 237, 0.85);
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2),
+      rgba(27,20,15,0.85)
+    );
+  }
+
+  .tropical-border {
+    border: 2px solid rgba(216, 155, 29, 0.4);
+    box-shadow:
+      0 0 0 1px rgba(139, 30, 30, 0.2),
+      0 10px 30px rgba(0,0,0,0.25);
   }
 }

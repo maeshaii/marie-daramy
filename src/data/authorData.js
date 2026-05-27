@@ -1,13 +1,13 @@
 export const authorData = {
-  name: "Dennis Mather",
-  fullName: "Dennis Mather",
-  email: "dennismather931@yahoo.com",
+  name: "Marie Daramy",
+  fullName: "Marie Daramy",
+  email: "m1r32dara@gmail.com ",
   tagline: "Children's Author | Educator | Figurative Language Specialist",
   
   book: {
-    title: "Biblical Prophecy",
-    fullTitle: "Biblical Prophecy",
-    author: "Dennis Mather",
+    title: "The Bleeding Palm Tree",
+    fullTitle: "The Bleeding Palm Tree",
+    author: "Marie Daramy",
     illustrator: "Cornice 'DaArtist' Butler",
     description: `This book was written to gain the attention of young readers on the elementary level. After reading TWO-SHOES, these young readers will be able to explore and understand the use of figurative language. (metaphor, idiom, simile, hyperbole, and onomatopoeia) Such figurative language is used in this book to increase student's vocabulary. They will be able to read how figurative language is used in everyday conversations without the awareness of using such language. Students will also be able to read and see how figurative language is being used in fiction writing.`,
     
